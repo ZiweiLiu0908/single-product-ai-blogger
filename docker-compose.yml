@@ -1,0 +1,13 @@
+services:
+  app:
+    build: .
+    container_name: single-product-ai-blogger
+    env_file:
+      - .env
+    environment:
+      - PUBLIC_BASE_URL=http://136.107.39.145
+    ports:
+      - "80:8000"
+    volumes:
+      - ./data:/data
+    restart: unless-stopped
